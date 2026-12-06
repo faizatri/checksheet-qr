@@ -1,0 +1,67 @@
+PANDUAN PASANG - CHECKSHEET QR (Windows)
+========================================
+Waktu: sekitar 20 menit. Tidak perlu coding.
+
+A. YANG DIBUTUHKAN
+   - Komputer/laptop Windows yang nyala terus selama aplikasi dipakai,
+     dan satu WiFi/jaringan dengan HP operator.
+   - Program XAMPP (gratis): https://www.apachefriends.org
+     Pilih versi dengan PHP 8.1 atau lebih baru (mis. 8.2).
+
+B. PASANG XAMPP
+   1. Install XAMPP dengan pengaturan bawaan (Next terus).
+   2. Buka "XAMPP Control Panel", tekan Start pada MySQL.
+      (Apache tidak perlu.)
+   3. Aktifkan ekstensi intl:
+      - Di Control Panel tekan Config (baris Apache) > PHP (php.ini)
+        atau buka C:\xampp\php\php.ini dengan Notepad.
+      - Cari tulisan  ;extension=intl
+      - Hapus tanda titik-koma di depannya  ->  extension=intl
+      - Simpan file.
+   4. Agar foto dari HP bisa diunggah, di php.ini yang sama cari lalu ubah:
+        upload_max_filesize = 10M
+        post_max_size = 12M
+      Simpan.
+
+C. PASANG APLIKASI
+   1. Extract ZIP ini ke  C:\checksheet  (hasilnya: C:\checksheet\JALANKAN.bat
+      dan folder app, system, public, dll).
+   2. Buat database:
+      - Buka browser: http://localhost/phpmyadmin
+      - Klik tab "Import" > "Choose File" > pilih  C:\checksheet\database.sql
+      - Tekan tombol "Import" di bagian bawah. Harus muncul tulisan hijau.
+      (Database "checksheet" otomatis terbuat.)
+   3. Cari IP komputer ini:
+      - Tekan tombol Windows, ketik  cmd , Enter.
+      - Ketik  ipconfig  lalu Enter.
+      - Catat "IPv4 Address", contoh 192.168.1.5
+   4. Buka file  C:\checksheet\.env  dengan Notepad
+      (klik kanan > Open with > Notepad; kalau file tidak terlihat,
+       di File Explorer aktifkan View > Show > Hidden items).
+      Ubah baris app.baseURL menjadi:
+        app.baseURL = 'http://192.168.1.5:8080/'
+      (ganti 192.168.1.5 dengan IP tadi). Simpan.
+      >> Lakukan ini SEBELUM mencetak QR. Alamat ini yang tertanam di QR.
+
+D. JALANKAN
+   1. Klik dua kali  JALANKAN.bat
+      Jika muncul peringatan Windows Firewall, pilih "Allow access"
+      (centang Private network).
+   2. Biarkan jendela hitam itu terbuka selama aplikasi dipakai.
+   3. Buka browser: http://localhost:8080
+      Login:  admin  /  admin123
+      SEGERA ganti password di menu Pengguna.
+
+E. UJI DARI HP
+   1. Menu "Objek & QR" > klik "Cetak" pada contoh objek (MESIN-001).
+   2. Scan QR dengan kamera HP (HP satu WiFi dengan komputer).
+   3. Form checksheet harus terbuka. Isi dan kirim, lalu cek di menu Riwayat.
+
+F. JIKA ADA MASALAH
+   - HP tidak bisa membuka form: pastikan satu WiFi, alamat di .env benar
+     (IP bisa berubah; sebaiknya atur IP tetap di router), dan Firewall
+     mengizinkan port 8080.
+   - Halaman error: kirim isi file terbaru di  C:\checksheet\writable\logs\
+     kepada pembuat aplikasi.
+   - Setiap kali komputer dinyalakan ulang: Start MySQL di XAMPP, lalu
+     klik JALANKAN.bat lagi.
