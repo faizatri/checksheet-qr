@@ -53,6 +53,16 @@ $routes->group('', ['filter' => 'csrf'], static function (RouteCollection $route
         $routes->get('submissions/(:num)', 'Admin\Submissions::show/$1');
         $routes->get('photo/(:num)', 'Admin\Photo::show/$1');
 
+        // Follow-up temuan
+        $routes->get('findings', 'Admin\Findings::index');
+        $routes->post('findings/close/(:num)', 'Admin\Findings::close/$1');
+        $routes->post('findings/reopen/(:num)', 'Admin\Findings::reopen/$1');
+
+        // Audit 5S
+        $routes->get('audits', 'Admin\Audits::index');
+        $routes->get('audits/new', 'Admin\Audits::new');
+        $routes->post('audits/create', 'Admin\Audits::create');
+
         // Pengguna (admin saja)
         $routes->get('users', 'Admin\Users::index');
         $routes->get('users/new', 'Admin\Users::new');

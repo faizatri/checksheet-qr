@@ -4,6 +4,7 @@ namespace App\Controllers;
 
 use App\Models\AnswerModel;
 use App\Models\AssetModel;
+use App\Models\FindingModel;
 use App\Models\SubmissionModel;
 use App\Models\TemplateItemModel;
 
@@ -213,6 +214,27 @@ class Check extends AppController
         foreach ($answers as $a) {
             $a['submission_id'] = $subId;
             $ansModel->insert($a);
+        }
+
+        // Pengisian NG otomatis menjadi temuan yang harus ditindaklanjuti (batas 3 hari)
+        if ($overall === 'NG') {
+            $ngLines = [];
+            foreach ($answers as $a) {
+                if ($a['status'] === 'NG') {
+                    $ngLines[] = '- ' . $a['item_label']
+                        . ($a['item_type'] === 'number' ? ': ' . $a['value'] . ' ' . $a['item_unit'] : '');
+                }
+            }
+            model(FindingModel::class)->insert([
+                'asset_id'      => $asset['id'],
+                'submission_id' => $subId,
+                'title'         => 'NG: ' . $asset['name'],
+                'detail'        => implode("\n", $ngLines),
+                'due_date'      => date('Y-m-d', strtotime('+3 days')),
+                'status'        => 'open',
+                'created_by'    => $name,
+                'created_at'    => date('Y-m-d H:i:s'),
+            ]);
         }
 
         $db->transComplete();
