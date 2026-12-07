@@ -1,11 +1,13 @@
 ---
 # Dijalankan cPanel saat klik "Deploy HEAD Commit" (Git Version Control).
-# Asumsi: repo di-clone ke ~/checksheet-qr dan Document Root subdomain
-# diarahkan ke ~/checksheet-qr/public, jadi kode sudah "hidup" setelah pull.
-# Tugas di bawah hanya menyiapkan folder tulis dan membersihkan cache.
+# Asumsi: repo di-clone ke ~/checksheet-qr (di luar public_html), dan aplikasi
+# dibuka di https://DOMAIN/checksheet/ lewat symlink public_html/checksheet -> ~/checksheet-qr/public.
 deployment:
   tasks:
     - export APP=$HOME/checksheet-qr
+    - export WEB=$HOME/public_html/checksheet
     - /bin/mkdir -p $APP/writable/cache $APP/writable/logs $APP/writable/session $APP/writable/uploads $APP/writable/debugbar
     - /bin/chmod -R u+rwX,g+rX $APP/writable
     - /bin/find $APP/writable/cache $APP/writable/debugbar -type f ! -name index.html -delete
+    # Buat symlink subfolder (dilewati bila sudah ada)
+    - '[ -e $WEB ] || /bin/ln -s $APP/public $WEB'
