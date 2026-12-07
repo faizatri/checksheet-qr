@@ -2,7 +2,7 @@
 $isEdit = $user !== null;
 $val    = static fn (string $k, $default = '') => old($k, $isEdit ? ($user[$k] ?? $default) : $default, false);
 $action = $isEdit ? site_url('admin/users/update/' . $user['id']) : site_url('admin/users/create');
-$role   = $val('role', 'supervisor');
+$role   = $val('role', 'user');
 $posted = old('name', null, false) !== null;
 $active = $posted ? (bool) old('is_active', null, false) : ($isEdit ? (bool) $user['is_active'] : true);
 ?>
@@ -25,6 +25,7 @@ $active = $posted ? (bool) old('is_active', null, false) : ($isEdit ? (bool) $us
     </label>
     <label>Role
         <select name="role">
+            <option value="user" <?= $role === 'user' ? 'selected' : '' ?>>Operator (hanya isi checksheet)</option>
             <option value="supervisor" <?= $role === 'supervisor' ? 'selected' : '' ?>>Supervisor (lihat riwayat)</option>
             <option value="admin" <?= $role === 'admin' ? 'selected' : '' ?>>Admin (semua akses)</option>
         </select>

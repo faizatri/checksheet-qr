@@ -12,9 +12,9 @@
     <tbody>
     <?php foreach ($rows as $u): ?>
         <tr>
-            <td><?= esc($u['name']) ?></td>
+            <td><span class="avatar"><?= esc(mb_strtoupper(mb_substr($u['name'], 0, 1))) ?></span> <?= esc($u['name']) ?></td>
             <td><code><?= esc($u['username']) ?></code></td>
-            <td><?= esc($u['role']) ?></td>
+            <td><span class="pill role-<?= esc($u['role']) ?>"><?= ['admin' => 'Admin', 'supervisor' => 'Supervisor', 'user' => 'Operator'][$u['role']] ?? esc($u['role']) ?></span></td>
             <td><span class="pill <?= $u['is_active'] ? 'ok' : 'off' ?>"><?= $u['is_active'] ? 'Aktif' : 'Nonaktif' ?></span></td>
             <td><a href="<?= site_url('admin/users/edit/' . $u['id']) ?>">Ubah</a></td>
         </tr>

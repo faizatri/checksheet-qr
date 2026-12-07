@@ -8,13 +8,17 @@ class Auth extends AppController
 {
     public function index()
     {
-        return redirect()->to(site_url($this->currentUser() ? 'admin' : 'login'));
+        if ($user = $this->currentUser()) {
+            return redirect()->to($this->homeFor($user));
+        }
+
+        return view('home/landing', ['title' => 'Checksheet QR']);
     }
 
     public function login()
     {
-        if ($this->currentUser()) {
-            return redirect()->to(site_url('admin'));
+        if ($user = $this->currentUser()) {
+            return redirect()->to($this->homeFor($user));
         }
 
         return view('auth/login');
@@ -45,7 +49,14 @@ class Auth extends AppController
             'role'     => $user['role'],
         ]);
 
-        return redirect()->to(site_url('admin'));
+        // Kembali ke form checksheet yang tadi dibuka lewat scan QR (jika ada)
+        $next = session()->get('after_login');
+        session()->remove('after_login');
+        if (is_string($next) && preg_match('#^c/[A-Za-z0-9_.-]+$#', $next)) {
+            return redirect()->to(site_url($next));
+        }
+
+        return redirect()->to($this->homeFor(session()->get('user')));
     }
 
     public function logout()

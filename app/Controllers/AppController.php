@@ -37,10 +37,20 @@ abstract class AppController extends BaseController
         if ($user === null) {
             return redirect()->to(site_url('login'));
         }
+        // Area admin: operator (role 'user') tidak boleh masuk
+        if ($user['role'] === 'user') {
+            return redirect()->to(site_url('scan'))->with('error', 'Anda tidak punya akses ke halaman itu.');
+        }
         if ($role !== null && $user['role'] !== $role) {
             return redirect()->to(site_url('admin'))->with('error', 'Anda tidak punya akses ke halaman itu.');
         }
 
         return null;
+    }
+
+    /** Halaman awal setelah login, sesuai role. */
+    protected function homeFor(array $user): string
+    {
+        return site_url($user['role'] === 'user' ? 'scan' : 'admin');
     }
 }

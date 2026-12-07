@@ -2,11 +2,12 @@
 
 <?= $this->section('content') ?>
 <h1>Dashboard</h1>
+<p class="page-sub">Ringkasan aktivitas pemeriksaan hari ini.</p>
 
 <div class="stats">
     <div class="stat"><span><?= (int) $assetCount ?></span>Objek aktif</div>
     <div class="stat"><span><?= (int) $todayCount ?></span>Pengisian hari ini</div>
-    <div class="stat <?= $todayNgCount > 0 ? 'bad' : '' ?>"><span><?= (int) $todayNgCount ?></span>NG hari ini</div>
+    <div class="stat <?= $todayNgCount > 0 ? 'bad' : 'good' ?>"><span><?= (int) $todayNgCount ?></span>NG hari ini</div>
 </div>
 
 <h2>10 pengisian terakhir</h2>

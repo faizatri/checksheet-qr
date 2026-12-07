@@ -23,8 +23,23 @@ class Check extends AppController
             ->first();
     }
 
+    /** Wajib login; simpan tujuan agar kembali ke form setelah masuk. */
+    private function requireLogin(string $code)
+    {
+        if ($this->currentUser() === null) {
+            session()->set('after_login', 'c/' . $code);
+
+            return redirect()->to(site_url('login'))->with('error', 'Silakan masuk dulu untuk mengisi checksheet.');
+        }
+
+        return null;
+    }
+
     public function form(string $code)
     {
+        if ($r = $this->requireLogin($code)) {
+            return $r;
+        }
         $asset = $this->findAsset($code);
         if (! $asset || empty($asset['template_id'])) {
             return $this->response->setStatusCode(404)->setBody(view('check/notfound', ['title' => 'Tidak ditemukan']));
@@ -37,6 +52,9 @@ class Check extends AppController
 
     public function submit(string $code)
     {
+        if ($r = $this->requireLogin($code)) {
+            return $r;
+        }
         $asset = $this->findAsset($code);
         if (! $asset || empty($asset['template_id'])) {
             return $this->response->setStatusCode(404)->setBody(view('check/notfound', ['title' => 'Tidak ditemukan']));
@@ -45,10 +63,8 @@ class Check extends AppController
         $items  = model(TemplateItemModel::class)->forTemplate((int) $asset['template_id']);
         $errors = [];
 
-        $name = trim((string) $this->request->getPost('submitter_name'));
-        if (mb_strlen($name) < 2 || mb_strlen($name) > 100) {
-            $errors[] = 'Nama pengisi wajib diisi (2-100 karakter).';
-        }
+        // Nama pengisi diambil dari akun yang login
+        $name = (string) $this->currentUser()['name'];
 
         $notes = trim((string) $this->request->getPost('notes'));
         if (mb_strlen($notes) > 1000) {
@@ -211,6 +227,9 @@ class Check extends AppController
 
     public function done(string $code)
     {
+        if ($r = $this->requireLogin($code)) {
+            return $r;
+        }
         $asset = $this->findAsset($code);
         if (! $asset) {
             return $this->response->setStatusCode(404)->setBody(view('check/notfound', ['title' => 'Tidak ditemukan']));

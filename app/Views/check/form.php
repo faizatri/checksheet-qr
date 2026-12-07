@@ -1,7 +1,7 @@
 <?= $this->extend('layouts/public') ?>
 
 <?= $this->section('content') ?>
-<div class="card">
+<div class="card asset-card">
     <h1><?= esc($asset['name']) ?></h1>
     <p class="muted">
         <code><?= esc($asset['code']) ?></code>
@@ -12,10 +12,9 @@
 <form method="post" enctype="multipart/form-data" action="<?= site_url('c/' . $asset['code']) ?>" class="check-form">
     <?= csrf_field() ?>
 
-    <div class="card">
-        <label>Nama pengisi *
-            <input type="text" name="submitter_name" maxlength="100" value="<?= esc(old('submitter_name', '', false)) ?>" required autocomplete="name">
-        </label>
+    <div class="card filler">
+        <span class="muted">Pengisi</span>
+        <strong><?= esc(session()->get('user')['name'] ?? '') ?></strong>
     </div>
 
     <?php foreach ($items as $n => $it): ?>

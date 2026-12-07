@@ -15,7 +15,11 @@ $routes->group('', ['filter' => 'csrf'], static function (RouteCollection $route
     $routes->post('login', 'Auth::attempt');
     $routes->get('logout', 'Auth::logout');
 
-    // Halaman publik hasil scan QR
+    // Beranda operator
+    $routes->get('scan', 'Operator::index');
+    $routes->post('scan', 'Operator::go');
+
+    // Form checksheet hasil scan QR (wajib login)
     $routes->get('c/(:segment)', 'Check::form/$1');
     $routes->post('c/(:segment)', 'Check::submit/$1');
     $routes->get('c/(:segment)/selesai', 'Check::done/$1');

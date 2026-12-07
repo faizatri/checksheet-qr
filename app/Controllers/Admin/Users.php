@@ -7,7 +7,7 @@ use App\Models\UserModel;
 
 class Users extends AppController
 {
-    private const ROLES = ['admin', 'supervisor'];
+    private const ROLES = ['admin', 'supervisor', 'user'];
 
     public function index()
     {
