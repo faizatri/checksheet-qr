@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= esc($title ?? 'Checksheet') ?></title>
+    <meta name="theme-color" content="#0b1220">
     <link rel="stylesheet" href="<?= base_url('assets/style.css') ?>">
 </head>
 <body class="public">
